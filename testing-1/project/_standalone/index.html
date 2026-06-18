@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ServCrust — Equipment Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:       #FFFFFF;
+    --bg-2:     #F5F5F2;        /* soft warm gray */
+    --bg-3:     #ECECE6;
+    --ink:      #0E1316;        /* deep charcoal */
+    --ink-2:    #3A434A;
+    --muted:    #7C858E;
+    --line:     rgba(14,19,22,0.08);
+    --line-2:   rgba(14,19,22,0.16);
+    --card:     #FFFFFF;
+    --accent:   #0E7C5A;        /* deep emerald (professional) */
+    --accent-2: #0A6448;
+    --accent-soft: #E6F4EE;
+    --accent-ink:#FFFFFF;
+    --warm:     #C8932E;        /* warm amber */
+    --warm-2:   #FCF3E1;        /* soft amber bg */
+    --warm-soft:#FCF3E1;
+    --good:     #0E7C5A;
+    --info:     #1F4FA8;
+    --bad:      #B23A2E;
+  }
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    background:var(--bg-2);
+    color:var(--ink);
+    font-family:'Montserrat', -apple-system, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    letter-spacing:-0.005em;
+  }
+  * { box-sizing: border-box; }
+
+  /* Hide scrollbars inside device frame */
+  .no-scroll::-webkit-scrollbar { display: none; }
+  .no-scroll { scrollbar-width: none; }
+
+  .serif { font-family:'Montserrat', sans-serif; font-weight:700; letter-spacing:-0.02em; }
+  .mono  { font-family:'JetBrains Mono', ui-monospace, monospace; }
+
+  /* Page layout */
+  .page {
+    min-height: 100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 48px 24px 96px;
+    gap: 64px;
+  }
+  .stage-left {
+    position: sticky; top: 48px;
+    max-width: 360px;
+    padding-top: 16px;
+  }
+  .stage-left h1 {
+    font-family:'Montserrat', sans-serif;
+    font-size: 48px; line-height: 1.0; margin: 0 0 4px;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .stage-left h1 em { font-style: normal; color: var(--accent); }
+  .stage-left p { font-size: 14px; color: var(--ink-2); line-height: 1.55; margin: 18px 0; max-width: 32ch; font-weight: 400;}
+  .stage-left .kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; font-weight: 600; }
+  .stage-left .meta-row { display:flex; gap:8px; margin-top: 24px; flex-wrap: wrap; }
+  .stage-left .pill {
+    border: 1px solid var(--line-2); padding: 6px 10px; border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 600;
+  }
+  .stage-left .pill.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .stage-left .pill.lime { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .device-stage { display:flex; flex-direction:column; align-items:center; gap: 20px; }
+  .screen-label {
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+  }
+  .screen-label b { color: var(--ink); font-weight: 600; }
+
+  /* Reset for app screens — fills the iOS frame fully */
+  .app {
+    background: var(--bg);
+    color: var(--ink);
+    font-family:'Montserrat', system-ui, sans-serif;
+    height: 100%; width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  .app .scroll { height: 100%; overflow-y: auto; padding-bottom: 100px; }
+  .app .scroll.no-tab { padding-bottom: 40px; }
+
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; }
+</style>
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=900&q=80&auto=format&fit=crop" data-resource-id="imgAlTipper" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80&auto=format&fit=crop" data-resource-id="imgMahindra" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900&q=80&auto=format&fit=crop" data-resource-id="imgTata" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1605152276897-4f618f831968?w=900&q=80&auto=format&fit=crop" data-resource-id="imgEicher" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=900&q=80&auto=format&fit=crop" data-resource-id="imgJcb" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=900&q=80&auto=format&fit=crop" data-resource-id="imgCat" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=900&q=80&auto=format&fit=crop" data-resource-id="imgVolvo" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80&auto=format&fit=crop" data-resource-id="imgFinance" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=80&auto=format&fit=crop" data-resource-id="imgExpert" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=1200&q=80&auto=format&fit=crop" data-resource-id="imgCity" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&q=80&auto=format&fit=crop" data-resource-id="imgJcbBanner" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1200&q=80&auto=format&fit=crop" data-resource-id="imgTataBanner" />
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&q=80&auto=format&fit=crop" data-resource-id="imgCatBanner" />
+  <template id="__bundler_thumbnail" data-bg-color="#F5F5F2">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#F5F5F2"/>
+      <g transform="translate(70 130)">
+        <!-- Truck silhouette -->
+        <path d="M30 80 L30 130 L120 130 L120 95 L100 80 Z" fill="#0E1316"/>
+        <rect x="120" y="70" width="160" height="60" fill="#0E7C5A"/>
+        <rect x="120" y="70" width="160" height="12" fill="rgba(0,0,0,0.18)"/>
+        <rect x="20" y="130" width="270" height="14" fill="#0a0a07"/>
+        <circle cx="60" cy="158" r="20" fill="#0E1316"/>
+        <circle cx="60" cy="158" r="10" fill="#F5F5F2"/>
+        <circle cx="200" cy="158" r="20" fill="#0E1316"/>
+        <circle cx="200" cy="158" r="10" fill="#F5F5F2"/>
+        <circle cx="245" cy="158" r="20" fill="#0E1316"/>
+        <circle cx="245" cy="158" r="10" fill="#F5F5F2"/>
+      </g>
+      <text x="200" y="320" font-family="Montserrat, sans-serif" font-size="26" font-weight="800" fill="#0E1316" text-anchor="middle" letter-spacing="-0.5">ServCrust</text>
+      <text x="200" y="346" font-family="Montserrat, sans-serif" font-size="11" font-weight="600" fill="#0E7C5A" text-anchor="middle" letter-spacing="3">MARKETPLACE</text>
+    </svg>
+  </template>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="vehicles.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="camera.jsx"></script>
+  <script type="text/babel" src="screens.jsx"></script>
+  <script type="text/babel" src="flows.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
